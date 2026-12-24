@@ -9,3 +9,4 @@ typedef int s32;
 typedef float f32;
 typedef unsigned short int u16;
 #endif /* PROJECT_TYPES_H */
+
