@@ -1,3 +1,4 @@
+/* Busy-wait delays depend on clock and compiler optimization; verify timing on the target. */
 #include "types.h"
 void delay_us(u32 dlyUS)
 {
