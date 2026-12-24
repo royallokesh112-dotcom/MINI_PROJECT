@@ -8,7 +8,8 @@
 
 extern volatile u32 external_int;
 s32 op,start_hour=19,end_hour=6,start_min=0,end_min=30;
-main()
+/* Initialize the peripherals, then service events and light control. */
+int main(void)
 {
 	u16 dVAL; f32 eAR;
 	IODIR1 |=0XF<<STREET_LIGHTS;
@@ -25,37 +26,25 @@ main()
 	Cmdlcd(CLEAR_LCD);
 	while(1)
     {
-    if(external_int == 1)
-    {
-        external_int_occur();
-        set_alarm();
-        external_int = 0;
-    }
-
-    if(check_boundary())
-    {
-        Read_ADC(ADC_ChanNo, &dVAL, &eAR);
-        Read_adc_time_lights(eAR);
-    }
-    else
-    {
-        IOCLR1 = 0xF << STREET_LIGHTS;
-    }
-
-    display_time();
+	    /* Process a pending external interrupt event. */
+		if(external_int == 1)
+	    {
+	        external_int_occur();
+	        set_alarm();
+	        external_int = 0;
+	    }
+		/* Within the configured boundary, sample the ADC and update lights. */
+	    if(check_boundary())
+	    {
+	        Read_ADC(ADC_ChanNo, &dVAL, &eAR);
+	        Read_adc_time_lights(eAR);
+	    }
+	    else
+	    {
+	        IOCLR1 = 0xF << STREET_LIGHTS;
+	    }
+	
+	    display_time();
     }
 }
-	/*while(1)
-		{
-
-		 	display_time();
-			Read_ADC(ADC_ChanNo,&dVAL,&eAR);
-			Read_adc_time_lights(eAR);
-			if(external_int==1)
-				{
-					external_int_occur();
-					set_alarm();
-					external_int=0;
-				}
-			}
-}	*/
+	
