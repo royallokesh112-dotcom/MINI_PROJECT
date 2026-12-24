@@ -1,4 +1,4 @@
-# Street Light Control Mini Project
+# Adaptive Street Light Control Using Time and Environmental Illumination
 
 Embedded C project for an LPC21xx-based street light controller. It combines an LDR/ADC input, RTC, keypad and character LCD to control and display the light state.
 
