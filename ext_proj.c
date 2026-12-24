@@ -1,4 +1,4 @@
-// program for the externla interrupt //ext_proj.c
+/* External interrupt setup and keypad-driven time, schedule and date menu. */
 #include "header_files.h"
 #include "header.h"
 
@@ -12,6 +12,7 @@ s32 temp;
 #define EXT0_MODE_EDG_SEN    0X08
 #define EXT0_RISE_EDG_SEN    0X08
 
+/* Latch the event, clear the source, and acknowledge the VIC. */
 void external_ISR(void)__irq
 {
         external_int=1;
@@ -21,7 +22,7 @@ void external_ISR(void)__irq
 
 void set_external_interrup(void)
 {
-		//configure p0.16 as EINT0
+		// Verify the PINSEL1 mask against the board's pin assignments.
         PINSEL1 &=~(3<<(((20-16)*2)));
         PINSEL1 |=PIN_EXT_FUNC;
         EXTINT   =EXT0_INT_CLR;
@@ -33,6 +34,7 @@ void set_external_interrup(void)
         VICVectCntl3=0X20|EXT0_CHAN_NO;
         VICVectAddr3=(unsigned int)external_ISR;
 }
+/* Run the foreground LCD/keypad menu after an interrupt event. */
 void external_int_occur(void)
 {
     flag=1;
