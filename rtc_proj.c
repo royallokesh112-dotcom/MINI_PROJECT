@@ -1,4 +1,4 @@
-//rtc_ proj.c
+/* RTC display, alarm, and schedule boundary helpers. */
 #include "header_files.h"
 #include "header.h"
 extern s32 start_hour,end_hour,start_min,end_min;
@@ -31,6 +31,7 @@ void display_time()
 		U32lcd((YEAR%100));
 		delay_s(1);
 }
+/* Active interval is [start, end); crossing midnight wraps, equal endpoints disable it. */
 u32 check_boundary(void)
 {
     u32 current, start, end;
