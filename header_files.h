@@ -4,7 +4,7 @@
 #include "delay.h"
 #include "types.h"
 #include "ADC_defines.h"
-#include "ADC.h"
+#include "ad.h"
 #include "LCD.h"
 #include "LCD_defines.h"
 #include "kpm.h"
