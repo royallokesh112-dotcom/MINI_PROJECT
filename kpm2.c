@@ -2,16 +2,15 @@
 #include "types.h"
 #include "defines.h"
 #include "kpm_defines.h"
-#include "LCD.h"
-#include "LCD_DEFINES.h"
+#include "lcd.h"
+#include "lcd_defines.h"
 #include "delay.h"
 
-extern u32 external_int;
 
-//u8 kpmlut [4][4]={{0,1,2,3},{4,5,6,7},{8,9,10,11},{12,13,14,15}};
-//u8 kpmlut [4][4]={{'7','8','9','/'},{'4','5','6','x'},{'1','2','3','-'},{'c','0','=','+'}};
+
+/* Key characters indexed by keypad row and column. */
 u8 kpmlut [4][4]={{'1','2','3','A'},{'4','5','6','B'}, {'7','8','9','C'},{'*','0','#','D'}};
-//u8 kpmlut [4][4]={{'1','2','3','4'},{'5','6','7','8'},{'9','0','*','#'},{'A','B','C','D'}};
+
 
 void Initkpm (void)
 {
